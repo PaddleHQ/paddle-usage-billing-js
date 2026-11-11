@@ -1,0 +1,44 @@
+{
+  "name": "@paddle/usage-billing-js",
+  "version": "0.1.0",
+  "description": "Framework-free browser SDK for Paddle usage-based billing: embed mounting, iframe messaging, the wallet client and usage helpers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PaddleHQ-Playground/paddle-usage-billing-js.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "watch": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "jsdom": "^26.1.0",
+    "typescript": "^5",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^3.2.7"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  }
+}
