@@ -87,3 +87,11 @@ Tests sit next to the code as `src/*.test.ts` and are left out of `dist`.
 | Publish | Pushes to `main` | [release-please](https://github.com/googleapis/release-please) keeps a release PR open with the next version and changelog. Merging it tags the release, then the package is linted, tested, built and published to npm with trusted publishing. |
 
 `feat:` bumps the minor version, `fix:` the patch, and `feat!:` or a `BREAKING CHANGE` footer the major (the minor while the version is `0.x`).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, follow [SECURITY.md](SECURITY.md) rather than opening an issue.
+
+## License
+
+[Apache-2.0](LICENSE)

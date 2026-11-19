@@ -2,10 +2,24 @@
   "name": "@paddle/usage-billing-js",
   "version": "0.1.0",
   "description": "Framework-free browser SDK for Paddle usage-based billing: embed mounting, iframe messaging, the wallet client and usage helpers",
+  "keywords": [
+    "Paddle",
+    "usage-based billing",
+    "UBB",
+    "wallet",
+    "embed"
+  ],
+  "author": {
+    "name": "paddle.com",
+    "email": "developer-experience@paddle.com"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/PaddleHQ-Playground/paddle-usage-billing-js#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PaddleHQ-Playground/paddle-usage-billing-js.git"
   },
+  "bugs": "https://github.com/PaddleHQ-Playground/paddle-usage-billing-js/issues",
   "type": "module",
   "packageManager": "pnpm@12.4.2",
   "engines": {
@@ -31,12 +45,12 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
-    "jsdom": "^26.1.0",
-    "typescript": "^5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^6",
     "typescript-eslint": "^8.72.2",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.0"
   },
   "publishConfig": {
     "access": "restricted"
