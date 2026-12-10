@@ -1,13 +1,12 @@
 {
   "name": "@paddle/usage-billing-js",
   "version": "0.1.0",
-  "description": "Framework-free browser SDK for Paddle usage-based billing: embed mounting, iframe messaging, the wallet client and usage helpers",
+  "description": "Framework-free browser SDK for Paddle usage-based billing: the wallet client and usage helpers",
   "keywords": [
     "Paddle",
     "usage-based billing",
     "UBB",
-    "wallet",
-    "embed"
+    "wallet"
   ],
   "author": {
     "name": "paddle.com",
@@ -47,7 +46,6 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",
-    "jsdom": "^31.0.1",
     "typescript": "^6",
     "typescript-eslint": "^8.72.2",
     "vitest": "^5.1.0"
