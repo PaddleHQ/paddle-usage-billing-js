@@ -39,7 +39,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "release:rc": "pnpm version --prerelease --preid rc --no-git-tag-version --no-commit-hooks"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

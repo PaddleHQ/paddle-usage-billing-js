@@ -18,17 +18,23 @@ pnpm typecheck
 
 Tests sit next to the code as `src/*.test.ts`. They are left out of `dist` and out of the published `src`.
 
-## Pull requests
+## Pull requests and releases
 
-Pull request titles must be [conventional commits](https://www.conventionalcommits.org/) (`feat: …`, `fix: …`). Pull requests are squash-merged, so the title becomes the commit message, and release-please uses it to pick the next version and write the changelog.
+Every pull request needs exactly one label that says how it affects the version: `norelease`, `release:patch`, `release:minor` or `release:major`. The Label Checker workflow fails until it has one. Dependabot pull requests are labelled `norelease` automatically.
 
-`feat:` bumps the minor version, `fix:` the patch, and `feat!:` or a `BREAKING CHANGE` footer the major (the minor while the version is `0.x`).
+To release, in the same pull request:
 
-## CI and releases
+1. Bump `version` in `package.json` to match the label.
+2. Move the entries under **Unreleased** in [CHANGELOG.md](CHANGELOG.md) into a new section for that version and date.
+
+Once merged, Release on Push tags the commit and creates a GitHub release, and Publish to latest Tag publishes the version to npm if it isn't there yet. A version containing `rc` is published under the `rc` tag rather than `latest`. Run `pnpm release:rc` to bump to the next release candidate.
+
+## CI
 
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
 | Lint | Pull requests and pushes to `main` | Lint, typecheck and build. |
-| PR title | Pull requests, including title edits | Checks the title is a conventional commit. It is a separate workflow so that editing a title doesn't cancel the lint run. |
 | Test | Pull requests and pushes to `main` | `pnpm test` |
-| Publish | Manual runs for now; pushes to `main` once publishing is switched on | [release-please](https://github.com/googleapis/release-please) keeps a release PR open with the next version and changelog. Merging it tags the release, then the package is linted, typechecked, tested, built and published to npm with trusted publishing. |
+| Label Checker | Pull requests, including label changes | Checks the pull request has exactly one release label. |
+| Release on Push | Manual runs for now; pushes to `main` once publishing is switched on | Tags and creates a GitHub release from the pull request's `release:*` label. |
+| Publish to latest Tag | Manual runs for now; pushes to `main` once publishing is switched on | Lints, typechecks, tests and builds, then publishes to npm with trusted publishing if the version in `package.json` isn't published yet. |

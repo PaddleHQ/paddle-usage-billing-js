@@ -1,11 +1,11 @@
-name: Publish
+name: Publish to latest Tag
 
 on:
+  # Off until the first release. Turn on together with Release on Push.
   # push:
   #   branches: [main]
   workflow_dispatch:
 
-# release-please writes with the app token, so GITHUB_TOKEN stays read-only.
 permissions:
   contents: read
 
@@ -14,39 +14,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release-please:
-    name: Release PR
-    runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-    steps:
-      - name: Harden the runner
-        uses: step-security/harden-runner@9af89fc71515a100421586dfdb3dc9c984fbf411 # v2.19.4
-        with:
-          use-policy-store: true
-          api-key: ${{ secrets.STEPSECURITY_POLICY_STORE_API_KEY }}
-
-      # An app token, so the release PR triggers the lint and test workflows (GITHUB_TOKEN's PRs don't).
-      - name: Get a GitHub App token
-        uses: actions/create-github-app-token@7bfa3a4717ef143a604ee0a99d859b8886a96d00 # v1.9.3
-        id: app-token
-        with:
-          app-id: '3115433'
-          private-key: ${{ secrets.FRONTEND_PUBLISH_KEY }}
-
-      # Keeps a release PR open with the next version and changelog; merging it creates the release.
-      - name: Update the release PR
-        uses: googleapis/release-please-action@16a9c90856f42705d54a6fda1823352bdc62cf38 # v4.4.0
-        id: release
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          manifest-file: .release-please-manifest.json
-          config-file: release-please-config.json
-
-  publish:
-    name: Publish to npm
-    needs: release-please
-    if: needs.release-please.outputs.release_created == 'true'
+  run-publish:
+    name: Run publish
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -77,5 +46,18 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Publish
-        run: pnpm publish --no-git-checks
+      - name: Check version and publish
+        run: |
+          PACKAGE_NAME=$(node -p "require('./package.json').name")
+          CURRENT_VERSION=$(node -p "require('./package.json').version")
+
+          if npm view "${PACKAGE_NAME}@${CURRENT_VERSION}" version &>/dev/null; then
+            echo "Version $CURRENT_VERSION already published, skipping"
+            exit 0
+          fi
+
+          if [[ "$CURRENT_VERSION" =~ (rc) ]]; then
+            pnpm publish --tag rc --no-git-checks
+          else
+            pnpm publish --no-git-checks
+          fi
