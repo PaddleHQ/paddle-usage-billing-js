@@ -13,27 +13,25 @@
     "email": "developer-experience@paddle.com"
   },
   "license": "Apache-2.0",
-  "homepage": "https://github.com/PaddleHQ-Playground/paddle-usage-billing-js#readme",
+  "homepage": "https://github.com/PaddleHQ/paddle-usage-billing-js#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PaddleHQ-Playground/paddle-usage-billing-js.git"
+    "url": "git+https://github.com/PaddleHQ/paddle-usage-billing-js.git"
   },
-  "bugs": "https://github.com/PaddleHQ-Playground/paddle-usage-billing-js/issues",
+  "bugs": "https://github.com/PaddleHQ/paddle-usage-billing-js/issues",
   "type": "module",
   "packageManager": "pnpm@12.4.2",
-  "engines": {
-    "node": ">=20.12"
-  },
   "sideEffects": false,
   "exports": {
     ".": {
-      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -51,6 +49,6 @@
     "vitest": "^5.1.0"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }
