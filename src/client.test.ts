@@ -36,6 +36,13 @@ describe("createPaddleUBBClient", () => {
     await expect(createPaddleUBBClient({ fetch: stubFetch(body) }).getWallet()).rejects.toBeInstanceOf(PaddleUBBError);
   });
 
+  it("rethrows an abort or dropped connection while reading the body, unwrapped", async () => {
+    const abort = new DOMException("The operation was aborted.", "AbortError");
+    const body = new ReadableStream({ start: (controller) => controller.error(abort) });
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response(body, { status: 200 }));
+    await expect(createPaddleUBBClient({ fetch }).getWallet()).rejects.toBe(abort);
+  });
+
   it("asks for JSON unless the caller sets Accept", async () => {
     const fetch = stubFetch(JSON.stringify({ data: {} }));
     await createPaddleUBBClient({ fetch, headers: { "X-Custom": "1" } }).getWallet();

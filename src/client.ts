@@ -41,7 +41,8 @@ export function createPaddleUBBClient({
     if (!requestHeaders.has("accept")) requestHeaders.set("accept", "application/json");
 
     const res = await (fetchImpl ?? fetch)(endpoint, { headers: requestHeaders, credentials, signal });
-    const json = await res.json().catch(() => undefined);
+    // Only a parse failure is caught: an abort or dropped connection while reading must propagate.
+    const json = parseJson(await res.text());
     if (!res.ok) {
       throw new PaddleUBBError(json?.error?.detail ?? `Request failed (${res.status})`, res.status, json?.error?.code);
     }
@@ -54,4 +55,12 @@ export function createPaddleUBBClient({
   return {
     getWallet: ({ signal } = {}) => request<Wallet>(walletEndpoint, signal),
   };
+}
+
+function parseJson(text: string) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
 }
