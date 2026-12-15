@@ -57,6 +57,4 @@ export interface UsageNotificationData {
   remaining: number;
   allowance: number;
   unitName: string;
-  title?: string;
-  message?: string;
 }

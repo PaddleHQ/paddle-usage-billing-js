@@ -10,7 +10,7 @@ export interface BalanceSummary {
   unitName: string;
 }
 
-export const DEFAULT_NOTIFICATION_THRESHOLDS = [80, 95, 100];
+export const DEFAULT_NOTIFICATION_THRESHOLDS: readonly number[] = Object.freeze([80, 95, 100]);
 
 export function summarizeBalance(b: WalletBalance): BalanceSummary {
   const used = toNumber(b.balance.used.total);

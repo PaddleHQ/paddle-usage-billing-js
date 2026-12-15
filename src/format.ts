@@ -11,8 +11,9 @@ export function formatUsageDate(iso: string) {
 
 export type UsageTone = "default" | "warning" | "critical";
 
-/** Warning from 80% used, critical once the allowance is gone. */
-export function usageTone(used: number, allowance: number): UsageTone {
+/** Warning from 80% used, critical once the allowance is gone or any overage is billed. */
+export function usageTone(used: number, allowance: number, overage = 0): UsageTone {
+  if (overage > 0) return "critical";
   if (allowance <= 0) return "default";
   const pct = (used / allowance) * 100;
   return pct >= 100 ? "critical" : pct >= 80 ? "warning" : "default";

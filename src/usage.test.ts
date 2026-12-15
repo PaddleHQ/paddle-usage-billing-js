@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatUsageCount, formatUsageDate, usageTone } from "./format.ts";
 import type { WalletBalance } from "./types.ts";
-import { getUsageNotification, summarizeBalance } from "./usage.ts";
+import { DEFAULT_NOTIFICATION_THRESHOLDS, getUsageNotification, summarizeBalance } from "./usage.ts";
 
 function balance(id: string, used: number, remaining: number, overage = 0): WalletBalance {
   const amount = (n: number) => ({ total: String(n), subscription: String(n) });
@@ -59,6 +59,10 @@ describe("getUsageNotification", () => {
   it("takes custom thresholds", () => {
     expect(getUsageNotification([balance("a", 50, 50)], [50])).toMatchObject({ id: "a:50" });
   });
+
+  it("can't have its default thresholds changed by a caller", () => {
+    expect(Object.isFrozen(DEFAULT_NOTIFICATION_THRESHOLDS)).toBe(true);
+  });
 });
 
 describe("formatting", () => {
@@ -73,5 +77,6 @@ describe("formatting", () => {
     expect(usageTone(80, 100)).toBe("warning");
     expect(usageTone(100, 100)).toBe("critical");
     expect(usageTone(5, 0)).toBe("default");
+    expect(usageTone(10, 100, 1)).toBe("critical");
   });
 });
