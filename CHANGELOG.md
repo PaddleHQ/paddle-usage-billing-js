@@ -12,7 +12,7 @@ information about changes to the Paddle Billing platform, the Paddle API, and ot
 
 ---
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-12-16
 
 ### Added
 
